@@ -1,40 +1,65 @@
-document
-  .querySelector(".form-cadastro")
-  .addEventListener("submit", function (e) {
-    e.preventDefault();
+function mCpf(input) {
+  let cpf = input.value;
 
-    var email = document.getElementById("email").value;
-    var senha = document.getElementById("senha").value;
-    var cpf = document.getElementById("cpf").value;
-    var dataNasc = document.getElementById("nascimento").value;
+  cpf = cpf.replace(/\D/g, "");
+  cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+  cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+  cpf = cpf.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 
-    var dataN = new Date(dataNasc);
-    var dataAtual = new Date();
-    var idade = dataN.getFullYear() - dataAtual.getFullYear();
+  input.value = cpf;
+}
 
-    const regexEmail = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
-    const regexSenha = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
-    const regexCPF = /^\d{3}.?\d{3}.?\d{3}-?\d{2}$/;
+function mTel(input) {
+  let tel = input.value;
+  tel = tel.replace(/\D/g, "");
+  tel = tel.replace(/^(\d{2})(\d)/g, "($1)$2");
+  tel = tel.replace(/(\d{5})(\d)/, "$1-$2");
+  input.value = tel;
+}
 
-    if (!regexEmail.test(email)) {
-      alert("Email inválido");
-      return;
-    }
+function mTelComercial(input) {
+  let tel = input.value;
+  tel = tel.replace(/\D/g, "");
+  tel = tel.replace(/^(\d{2})(\d)/g, "($1)$2");
+  tel = tel.replace(/(\d{5})(\d)/, "$1-$2");
+  input.value = tel;
+}
 
-    if (!regexSenha.test(senha)) {
-      alert("Senha fraca");
-      return;
-    }
+function mCEP() {
+  var cep = event.target.value;
+  cep = cep.replace(/\D/g, "");
+  cep = cep.replace(/(\d{5})(\d)/, "$1-$2");
+  event.target.value = cep;
+}
 
-    if (!dataNasc || idade < 18) {
-      alert("Não é permitido usuários menores que 18 anos");
-      return;
-    }
+function mNumberResid() {
+  var numResidencia = event.target.value;
+  numResidencia = numResidencia.replace(/\D/g, "");
+  event.target.value = numResidencia;
+}
 
-    if (!regexCPF.test(cpf)) {
-      alert("CPF inválido");
-      return;
-    }
+function mRG() {
+  let rg = event.target.value;
+  rg = rg.replace(/[^0-9xX]/g, "");
+  rg = rg.replace(/(\d{2})(\d)/, "$1.$2");
+  rg = rg.replace(/(\d{3})(\d)/, "$1.$2");
+  rg = rg.replace(/(\d{3})([0-9xX])$/, "$1-$2");
+  event.target.value = rg;
+}
 
-    window.location.href = "/index.html";
-  });
+function validarEmail(input) {
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const msgErro = document.getElementById("msg-email");
+
+  if (!regexEmail.test(input.value)) {
+    input.classList.add("erro");
+
+    msgErro.style.display = "block";
+    msgErro.textContent = "E-mail inválido";
+  } else {
+    input.classList.remove("erro");
+
+    msgErro.style.display = "none";
+  }
+}

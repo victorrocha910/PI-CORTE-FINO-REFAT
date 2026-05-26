@@ -76,11 +76,12 @@
             <a href="/src/Interface/contact.html" class="nav-link">Contato</a>
           </li>
           <li class="nav-item">
-            <a href="/src/Interface/signatures.html" class="nav-link">Assinaturas</a>
+            <a href="/src/Interface/signatures.html" class="nav-link"
+              >Assinaturas</a
+            >
           </li>
-           
-          <li class="nav-item">
-          </li>
+
+          <li class="nav-item"></li>
         </ul>
       </div>
     </div>
@@ -122,7 +123,7 @@
               required
             />
 
-            <label for="datetime" class="form-label">Idade</label>
+            <label for="datetime" class="form-label">Data de Nascimento</label>
 
             <input
               type="date"
@@ -133,16 +134,45 @@
             />
 
             <label for="CPF" class="form-label">CPF</label>
-
             <input
               type="text"
               name="CPF"
-              id="cpf"
+              id="CPF"
               placeholder="000.000.000-00"
               class="form-control mb-3"
-              pattern="[0-9]{11}"
+              onkeyup="mCpf(this)"
+              maxlength="14"
               required
             />
+
+            <label for="RG" class="form-label">RG</label>
+            <input
+              type="text"
+              name="RG"
+              id="RG"
+              placeholder="00.000.000-0"
+              class="form-control mb-3"
+              onkeyup="mRG(this)"
+              required
+            />
+            <label class="form-label d-block">Estado Civil</label>
+            <input
+              class="form-check-input"
+              type="radio"
+              name="estadoCivil"
+              id="solteiro"
+              value="solteiro"
+            />
+            <label class="form-check-label" for="solteiro"> Solteiro </label>
+            <br />
+            <input
+              class="form-check-input"
+              type="radio"
+              name="estadoCivil"
+              id="casado"
+              value="casado"
+            />
+            <label class="form-check-label" for="casado"> Casado </label> <br />
 
             <label for="email" class="form-label">E-mail</label>
 
@@ -153,6 +183,99 @@
               placeholder="seu@email.com"
               class="form-control mb-3"
               required
+              onblur="validarEmail(this)"
+            />
+            <span class="msg-erro" id="msg-email"></span>
+            
+            <label for="phone" class="form-label">Celular</label>
+            <input
+              type="tel"
+              id="Celular"
+              name="Celular"
+              placeholder="(00) 00000-0000"
+              class="form-control mb-3"
+              onkeyup="mTel(this)"
+              maxlength="14"
+              required
+            />
+
+            <label for="phoneComercial" class="form-label"
+              >Telefone Comercial</label
+            >
+            <input
+              type="tel"
+              id="Telefone"
+              name="Telefone"
+              placeholder="(00) 00000-0000"
+              class="form-control mb-3"
+              onkeyup="mTel(this)"
+              maxlength="14"
+              required
+            />
+
+            <label for="CEP" class="form-label">CEP</label>
+            <input
+              type="text"
+              id="CEP"
+              name="CEP"
+              placeholder="19000-000"
+              class="form-control mb-3"
+              onkeypress="mCEP(this)"
+              maxlength="9"
+              required
+            />
+
+            <label for="Cidade" class="form-label">Cidade</label>
+            <input
+              type="text"
+              id="Cidade"
+              name="Cidade"
+              placeholder="Presidente Prudente"
+              class="form-control mb-3"
+              required
+            />
+
+            <label for="Estado" class="form-label">Estado</label>
+            <input
+              type="text"
+              id="Estado"
+              name="Estado"
+              placeholder="São Paulo"
+              class="form-control mb-3"
+              required
+            />
+
+            <label for="Bairro" class="form-label">Bairro</label>
+            <input
+              type="text"
+              id="Bairro"
+              name="Bairro"
+              placeholder="Vila Vera"
+              class="form-control mb-3"
+              required
+            />
+
+            <label for="numberRed" class="form-label"
+              >Número da residência</label
+            >
+            <input
+              type="number"
+              id="numberRed"
+              name="numberRed"
+              placeholder=""
+              class="form-control mb-3"
+              onkeyup="mNumberResid(this)"
+              required
+            />
+
+            <label for="Complemento" class="form-label">Complemento</label>
+            <input
+              type="text"
+              id="Complemento"
+              name="Complemento"
+              placeholder="Bloco 3, Apartamento 10"
+              class="form-control mb-3"
+              required
             />
 
             <div
@@ -160,11 +283,22 @@
             >
               <label for="senha" class="form-label mb-0">Senha</label>
             </div>
-
             <input
               type="password"
               id="senha"
               name="senha"
+              placeholder="********"
+              class="form-control mb-3"
+              required
+            />
+
+            <label for="senhaConfirma" class="form-label mb-0"
+              >Confirmar Senha</label
+            >
+            <input
+              type="password"
+              id="senhaConfirma"
+              name="senhaConfirma"
               placeholder="********"
               class="form-control mb-3"
               required
@@ -246,7 +380,6 @@
     </footer>
 
     <script type="module" src="/src/main.js"></script>
+    <script src="../scripts/cadastro.js"></script>
   </body>
-
-  <script src="../scripts/cadastro.js"></script>
 </html>
