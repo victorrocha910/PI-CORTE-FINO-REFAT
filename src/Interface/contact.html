@@ -31,7 +31,7 @@
       rel="stylesheet"
     />
 
-    <!-- CSS (PADRÃO DO INDEX) -->
+    <!-- CSS (PADRÃƒO DO INDEX) -->
     <link rel="stylesheet" href="/src/style.css" />
   </head>
 
@@ -93,9 +93,11 @@
               <a href="/src/Interface/contact.html" class="nav-link">Contato</a>
             </li>
             <li class="nav-item">
-            <a href="/src/Interface/signatures.html" class="nav-link">Assinaturas</a>
-          </li>
-          
+              <a href="/src/Interface/signatures.html" class="nav-link"
+                >Assinaturas</a
+              >
+            </li>
+
             <li class="nav-item">
               <a
                 href="/src/Interface/Join.html"
@@ -112,7 +114,7 @@
     <section class="cf-contato py-5">
       <div class="container">
         <div class="row g-4">
-          <!-- FORMULÁRIO -->
+          <!-- FORMULARIO -->
           <div class="col-lg-7">
             <div class="cf-card p-4 cf-anim" data-delay="0">
               <h4 class="mb-2">Entre em Contato</h4>
@@ -121,16 +123,61 @@
                 possível.
               </p>
 
-              <form>
+              <form id="formContato" onsubmit="validarContato(event)">
                 <div class="row g-3">
                   <div class="col-md-6">
-                    <label class="form-label">Nome</label>
+                    <label for="contatoNome" class="form-label">Nome</label>
                     <input
                       type="text"
                       class="form-control"
                       placeholder="Seu nome"
+                      id="contatoNome"
                     />
                   </div>
+                  <label for="categoria" class="form-label">Categoria</label>
+
+                  <select id="categoria" class="form-select mb-3">
+                    <option selected disabled>Selecione</option>
+                    <option>Dúvida</option>
+                    <option>Pedido</option>
+                    <option>Reclamação</option>
+                    <option>Sugestão</option>
+                    <option>Elogio</option>
+                  </select>
+
+                  <label for="horario" class="form-label">
+                    Melhor horário para contato
+                  </label>
+
+                  <select id="horario" class="form-select mb-3">
+                    <option>Manhã</option>
+                    <option>Tarde</option>
+                    <option>Noite</option>
+                  </select>
+
+                  <label for="CPF" class="form-label">CPF</label>
+                  <input
+                    type="text"
+                    name="CPF"
+                    id="CPF"
+                    placeholder="000.000.000-00"
+                    class="form-control mb-3"
+                    onkeyup="mCpf(this)"
+                    maxlength="14"
+                    required
+                  />
+
+                  <label for="CEP" class="form-label">CEP</label>
+                  <input
+                    type="text"
+                    id="CEP"
+                    name="CEP"
+                    placeholder="19000-000"
+                    class="form-control mb-3"
+                    onkeyup="mCEP(this)"
+                    maxlength="9"
+                    required
+                  />
 
                   <div class="col-md-6">
                     <label class="form-label">E-mail</label>
@@ -138,6 +185,7 @@
                       type="email"
                       class="form-control"
                       placeholder="seu@email.com"
+                      id="contatoEmail"
                     />
                   </div>
 
@@ -145,23 +193,18 @@
                     <label class="form-label">Telefone</label>
                     <input
                       type="text"
+                      id="contatoTelefone"
                       class="form-control"
                       placeholder="(11)99999-9999"
-                    />
-                  </div>
-
-                  <div class="col-md-6">
-                    <label class="form-label">Assunto</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      placeholder="Informe o assunto"
+                      onkeyup="mTel(this)"
+                      maxlength="14"
                     />
                   </div>
 
                   <div class="col-12">
                     <label class="form-label">Mensagem</label>
                     <textarea
+                      id="contatoMensagem"
                       class="form-control"
                       rows="4"
                       placeholder="Envie uma mensagem"
@@ -191,7 +234,7 @@
               <h6>Atendimento rápido</h6>
               <p class="small mb-3">Fale conosco direto no WhatsApp</p>
               <a
-                href="https://wa.me/5518997732006?text=Olá%20Corte%20Fino,%20gostaria%20de%20solicitar%20atendimento rápido.%20"
+                href="https://wa.me/5518997732006?text=Ola%20Corte%20Fino,%20gostaria%20de%20solicitar%20atendimento rapido.%20"
                 class="btn btn-success w-100"
                 >WhatsApp</a
               >
@@ -221,12 +264,12 @@
           <div class="col-12 col-sm-6 col-lg-3">
             <h2 class="fs-5 fw-bold mb-3">Corte Fino</h2>
             <p class="footer-text">
-              Qualidade e Frescor premium em cada corte. Tradição e excelência
-              desde 1995.
+              Qualidade e frescor premium em cada corte. Tradição e excelência
+              desde 1995. desde 1995.
             </p>
           </div>
           <div class="col-12 col-sm-6 col-lg-3">
-            <h2 class="fs-5 fw-bold mb-3">Links Rápidos</h2>
+            <h2 class="fs-5 fw-bold mb-3">Links Rapidos</h2>
             <ul class="list-unstyled footer-links">
               <li><a href="/src/Interface/products.html">Produtos</a></li>
               <li><a href="/src/Interface/offers.html">Ofertas</a></li>
@@ -260,8 +303,8 @@
           <div class="col-12 col-sm-6 col-lg-3">
             <h2 class="fs-5 fw-bold mb-3">Horário de Funcionamento</h2>
             <p class="footer-text">
-              <i class="fa-solid fa-clock me-2"></i>Seg-Sáb: 7h às 19h<br />Domingo:
-              7h às 13h
+              <i class="fa-solid fa-clock me-2"></i>Seg-Sab: 7h | 19h<br />Domingo:
+              7h | 13h
             </p>
             <p class="footer-text">
               <i class="fa-brands fa-instagram me-2"></i>Corte Fino

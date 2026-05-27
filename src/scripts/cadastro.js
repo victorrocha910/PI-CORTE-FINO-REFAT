@@ -87,20 +87,6 @@ function validarEmail(input) {
   }
 }
 
-function marcarErro(input, mensagem, spanErro) {
-  input.style.borderColor = "#dc3545";
-  input.style.backgroundColor = "#fff5f5";
-  let span = spanErro || input.parentElement.querySelector(".msg-erro");
-
-  if (!span) {
-    span = document.createElement("span");
-    span.className = "msg-erro";
-    input.parentElement.appendChild(span);
-  }
-  span.textContent = mensagem;
-  span.style.cssText =
-    "display:block; color:#dc3545; font-size:13px; margin-top:-10px; margin-bottom:8px;";
-}
 function limparErro(input, spanErro) {
   input.style.borderColor = "";
   input.style.backgroundColor = "";
@@ -112,20 +98,23 @@ function limparErro(input, spanErro) {
   }
 }
 function limparTodosErros(form) {
-  form.querySelectorAll("input, textarea").forEach(function (input) {
-    input.style.borderColor = "";
-    input.style.backgroundColor = "";
+  document.querySelectorAll(".msg-erro").forEach(function (span) {
+    span.remove();
   });
-  form.querySelectorAll(".msg-erro").forEach(function (span) {
-    span.textContent = "";
-    span.style.display = "none";
-  });
+
+  document
+    .querySelectorAll(
+      "#formContato input, #formContato select, #formContato textarea",
+    )
+    .forEach(function (campo) {
+      campo.style.border = "";
+      campo.style.backgroundColor = "";
+      campo.style.boxShadow = "";
+    });
 }
 
 function validarCadastro(event, tipoForm) {
   event.preventDefault();
-
-  // Descobre qual form está visível
   let form = document.querySelector(
     tipoForm === "socio" ? "#formSocio" : "#formFornecedor",
   );
@@ -141,7 +130,6 @@ function validarCadastro(event, tipoForm) {
     }
   });
   if (tipoForm === "socio") {
-    // Nome: mínimo 2 palavras
     let inputNome = form.querySelector("#name");
     if (inputNome && inputNome.value.trim() !== "") {
       let palavras = inputNome.value
@@ -235,7 +223,7 @@ function validarSenha(inputSenha, inputConfirma) {
     if (!regexSenhaForte.test(inputSenha.value)) {
       marcarErro(
         inputSenha,
-        "A senha precisa ter: mínimo 8 caracteres, 1 maiúscula, 1 número e 1 caractere especial (!@#$%^&*).",
+        "A senha precisa ter: mínimo 8 caracteres, 1 maiúscula, 1 número e 1 caractere especial.",
       );
       valido = false;
     }
@@ -276,4 +264,35 @@ function mostrarSucesso() {
   setTimeout(function () {
     window.location.href = "/index.html";
   }, 2500);
+}
+
+function marcarErro(input, mensagem) {
+  input.style.cssText = `
+    border: 2px solid #dc3545;
+    background-color: #fff5f5;
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.12);
+    transition: all 0.2s ease;
+  `;
+
+  let span = input.nextElementSibling;
+
+  if (!span || !span.classList.contains("msg-erro")) {
+    span = document.createElement("span");
+
+    span.className = "msg-erro";
+
+    input.insertAdjacentElement("afterend", span);
+  }
+
+  span.innerHTML = "Algo deu errado: " + mensagem;
+
+  span.style.cssText = `
+    display: block;
+    color: #dc3545;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+  `;
 }
