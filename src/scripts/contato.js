@@ -62,6 +62,13 @@ function mCEP(input) {
   input.value = cep;
 }
 
+function mTexto(input) {
+  input.value = input.value.replace(
+    /[0-9!@#$%^&*()_+=\[\]{};':",./<>?~`|\\-]/g,
+    "",
+  );
+}
+
 // ===========================
 // VALIDAÇÃO
 // ===========================
@@ -151,30 +158,40 @@ function validarContato(event) {
     mostrarSucessoContato();
   }
 }
-
 function marcarErro(input, mensagem) {
-  input.style.cssText = `
-    border: 2px solid #dc3545;
-    background-color: #fff5f5;
-    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.12);
-    transition: 0.2s ease;
-  `;
+
+  limparErro(input);
+
+  input.style.border = "2px solid #dc3545";
+  input.style.backgroundColor = "#fff5f5";
+  input.style.boxShadow = "0 0 0 4px rgba(220, 53, 69, 0.12)";
 
   let span = document.createElement("span");
 
+  span.classList.add("msg-erro");
+
   span.innerHTML = "Algo deu errado: " + mensagem;
 
-  span.style.cssText = `
-    display: block;
-    color: #dc3545;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: 6px;
-    font-family: 'Poppins', sans-serif;
-    animation: aparecerErro 0.2s ease;
-  `;
+  span.style.color = "#dc3545";
+  span.style.fontSize = "13px";
+  span.style.fontWeight = "600";
+  span.style.display = "block";
+  span.style.marginTop = "6px";
 
-  input.parentElement.appendChild(span);
+  input.insertAdjacentElement("afterend", span);
+}
+
+function limparErro(input) {
+
+  input.style.border = "";
+  input.style.backgroundColor = "";
+  input.style.boxShadow = "";
+
+  let erro = input.nextElementSibling;
+
+  if (erro && erro.classList.contains("msg-erro")) {
+    erro.remove();
+  }
 }
 
 function limparTodosErros() {
@@ -189,6 +206,8 @@ function limparTodosErros() {
       campo.classList.remove("erro");
     });
 }
+
+
 
 function mostrarSucessoContato() {
   let div = document.createElement("div");
@@ -220,4 +239,95 @@ function mostrarSucessoContato() {
   setTimeout(function () {
     div.remove();
   }, 3000);
+}
+
+async function verificarCEP() {
+  let inputCEP = document.querySelector("#CEP");
+  let mensagem = document.querySelector("#mensagemCEP");
+
+  let cep = inputCEP.value.replace(/\D/g, "");
+
+  if (cep.length !== 8) {
+    mensagem.innerHTML = "❌ CEP inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  try {
+    let resposta = await fetch(
+      `https://viacep.com.br/ws/${cep}/json/`,
+    );
+
+    let dados = await resposta.json();
+
+    if (dados.erro) {
+      mensagem.innerHTML = "❌ CEP não encontrado.";
+      mensagem.style.color = "#dc3545";
+    } else {
+      mensagem.innerHTML =
+        `✅ CEP válido: ${dados.localidade} - ${dados.uf}`;
+
+      mensagem.style.color = "#198754";
+    }
+  } catch (erro) {
+    mensagem.innerHTML = "⚠️ Erro ao consultar CEP.";
+    mensagem.style.color = "#ffc107";
+  }
+}
+function verificarCPF() {
+  let inputCPF = document.querySelector("#CPF");
+  let mensagem = document.querySelector("#mensagemCPF");
+
+  let cpf = inputCPF.value.replace(/\D/g, "");
+
+  if (cpf.length !== 11) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  if (/^(\d)\1+$/.test(cpf)) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  let soma = 0;
+  let resto;
+
+  for (let i = 1; i <= 9; i++) {
+    soma += parseInt(cpf.substring(i - 1, i)) * (11 - i);
+  }
+
+  resto = (soma * 10) % 11;
+
+  if (resto === 10 || resto === 11) {
+    resto = 0;
+  }
+
+  if (resto !== parseInt(cpf.substring(9, 10))) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  soma = 0;
+
+  for (let i = 1; i <= 10; i++) {
+    soma += parseInt(cpf.substring(i - 1, i)) * (12 - i);
+  }
+
+  resto = (soma * 10) % 11;
+
+  if (resto === 10 || resto === 11) {
+    resto = 0;
+  }
+
+  if (resto !== parseInt(cpf.substring(10, 11))) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+  } else {
+    mensagem.innerHTML = "✅ CPF válido.";
+    mensagem.style.color = "#198754";
+  }
 }

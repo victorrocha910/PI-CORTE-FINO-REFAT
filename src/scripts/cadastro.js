@@ -296,3 +296,274 @@ function marcarErro(input, mensagem) {
     font-family: 'Poppins', sans-serif;
   `;
 }
+async function verificarCEP(idCampo, idMensagem) {
+
+  let inputCEP = document.querySelector(`#${idCampo}`);
+  let mensagem = document.querySelector(`#${idMensagem}`);
+
+  let cep = inputCEP.value.replace(/\D/g, "");
+
+  if (cep.length !== 8) {
+    mensagem.innerHTML = "❌ CEP inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  try {
+
+    let resposta = await fetch(
+      `https://viacep.com.br/ws/${cep}/json/`
+    );
+
+    let dados = await resposta.json();
+
+    if (dados.erro) {
+
+      mensagem.innerHTML = "❌ CEP não encontrado.";
+      mensagem.style.color = "#dc3545";
+
+    } else {
+
+      mensagem.innerHTML =
+        `✅ CEP válido: ${dados.localidade} - ${dados.uf}`;
+
+      mensagem.style.color = "#198754";
+    }
+
+  } catch {
+
+    mensagem.innerHTML =
+      "⚠️ Erro ao consultar CEP.";
+
+    mensagem.style.color = "#ffc107";
+  }
+}
+function verificarCPF(idCampo, idMensagem) {
+
+  let inputCPF = document.querySelector(`#${idCampo}`);
+  let mensagem = document.querySelector(`#${idMensagem}`);
+
+  let cpf = inputCPF.value.replace(/\D/g, "");
+
+  if (cpf.length !== 11) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  // elimina sequências repetidas
+  if (/^(\d)\1+$/.test(cpf)) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  let soma = 0;
+  let resto;
+
+  // primeiro dígito
+  for (let i = 1; i <= 9; i++) {
+    soma += parseInt(cpf.substring(i - 1, i)) * (11 - i);
+  }
+
+  resto = (soma * 10) % 11;
+
+  if (resto === 10 || resto === 11) {
+    resto = 0;
+  }
+
+  if (resto !== parseInt(cpf.substring(9, 10))) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  soma = 0;
+
+  // segundo dígito
+  for (let i = 1; i <= 10; i++) {
+    soma += parseInt(cpf.substring(i - 1, i)) * (12 - i);
+  }
+
+  resto = (soma * 10) % 11;
+
+  if (resto === 10 || resto === 11) {
+    resto = 0;
+  }
+
+  if (resto !== parseInt(cpf.substring(10, 11))) {
+    mensagem.innerHTML = "❌ CPF inválido.";
+    mensagem.style.color = "#dc3545";
+  } else {
+    mensagem.innerHTML = "✅ CPF válido.";
+    mensagem.style.color = "#198754";
+  }
+}
+function verificarRG() {
+  let inputRG = document.querySelector("#RG");
+  let mensagem = document.querySelector("#mensagemRG");
+
+  let rg = inputRG.value.replace(/\D/g, "");
+
+  if (rg.length < 8 || rg.length > 9) {
+    mensagem.innerHTML = "❌ RG inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  if (/^(\d)\1+$/.test(rg)) {
+    mensagem.innerHTML = "❌ RG inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  mensagem.innerHTML = "✅ RG válido.";
+  mensagem.style.color = "#198754";
+}
+function validarNascimento() {
+  let inputNascimento = document.querySelector("#nascimento");
+  let mensagem = document.querySelector("#mensagemNascimento");
+
+  let dataNascimento = new Date(inputNascimento.value);
+  let hoje = new Date();
+
+  if (!inputNascimento.value) {
+    mensagem.innerHTML = "❌ Informe sua data de nascimento.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  if (dataNascimento > hoje) {
+    mensagem.innerHTML = "❌ Data inválida.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  let idade = hoje.getFullYear() - dataNascimento.getFullYear();
+
+  let mes = hoje.getMonth() - dataNascimento.getMonth();
+
+  if (
+    mes < 0 ||
+    (mes === 0 && hoje.getDate() < dataNascimento.getDate())
+  ) {
+    idade--;
+  }
+
+  if (idade < 18) {
+    mensagem.innerHTML =
+      "❌ É necessário ter pelo menos 18 anos.";
+    mensagem.style.color = "#dc3545";
+
+    return;
+  }
+
+  if (idade > 120) {
+    mensagem.innerHTML = "❌ Data inválida.";
+    mensagem.style.color = "#dc3545";
+
+    return;
+  }
+
+  mensagem.innerHTML =
+    `✅ Idade válida (${idade} anos).`;
+
+  mensagem.style.color = "#198754";
+}
+
+function validarTelefone(idCampo, idMensagem) {
+  let inputTelefone = document.querySelector(`#${idCampo}`);
+  let mensagem = document.querySelector(`#${idMensagem}`);
+
+  let telefone = inputTelefone.value.replace(/\D/g, "");
+
+  if (telefone.length !== 11) {
+    mensagem.innerHTML = "❌ Telefone inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  if (/^(\d)\1+$/.test(telefone)) {
+    mensagem.innerHTML = "❌ Telefone inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  let ddd = parseInt(telefone.substring(0, 2));
+
+  if (ddd < 11 || ddd > 99) {
+    mensagem.innerHTML = "❌ DDD inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  mensagem.innerHTML = "✅ Telefone válido.";
+  mensagem.style.color = "#198754";
+}
+
+function validarCNPJ() {
+  let inputCNPJ = document.querySelector("#CNPJ");
+  let mensagem = document.querySelector("#mensagemCNPJ");
+
+  let cnpj = inputCNPJ.value.replace(/\D/g, "");
+
+  if (cnpj.length !== 14) {
+    mensagem.innerHTML = "❌ CNPJ inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  if (/^(\d)\1+$/.test(cnpj)) {
+    mensagem.innerHTML = "❌ CNPJ inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  let tamanho = cnpj.length - 2;
+  let numeros = cnpj.substring(0, tamanho);
+  let digitos = cnpj.substring(tamanho);
+
+  let soma = 0;
+  let pos = tamanho - 7;
+
+  for (let i = tamanho; i >= 1; i--) {
+    soma += numeros.charAt(tamanho - i) * pos--;
+
+    if (pos < 2) {
+      pos = 9;
+    }
+  }
+
+  let resultado = soma % 11 < 2 ? 0 : 11 - (soma % 11);
+
+  if (resultado != digitos.charAt(0)) {
+    mensagem.innerHTML = "❌ CNPJ inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  tamanho = tamanho + 1;
+  numeros = cnpj.substring(0, tamanho);
+
+  soma = 0;
+  pos = tamanho - 7;
+
+  for (let i = tamanho; i >= 1; i--) {
+    soma += numeros.charAt(tamanho - i) * pos--;
+
+    if (pos < 2) {
+      pos = 9;
+    }
+  }
+
+  resultado = soma % 11 < 2 ? 0 : 11 - (soma % 11);
+
+  if (resultado != digitos.charAt(1)) {
+    mensagem.innerHTML = "❌ CNPJ inválido.";
+    mensagem.style.color = "#dc3545";
+    return;
+  }
+
+  mensagem.innerHTML = "✅ CNPJ válido.";
+  mensagem.style.color = "#198754";
+}
